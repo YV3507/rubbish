@@ -29,7 +29,7 @@
     "@vitejs/plugin-react": "^4.3.0",
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.3",
-    "typescript": "^5.4.5",
+    "typescript": "^7.1.2",
     "vite": "^6.4.6",
     "vitest": "^4.1.11",
     "@testing-library/react": "^15.0.0",
