@@ -1,5 +1,5 @@
-# Keep this in sync with the repository's .nvmrc (Node 20 LTS).
-ARG NODE_VERSION=20
+# Keep this in sync with the repository's .nvmrc (Node 22 LTS).
+ARG NODE_VERSION=22
 FROM node:${NODE_VERSION}-alpine AS builder
 
 WORKDIR /app
