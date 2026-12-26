@@ -30,7 +30,7 @@
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.4.5",
-    "vite": "^6.4.6",
+    "vite": "^8.4.5",
     "vitest": "^4.1.11",
     "@testing-library/react": "^15.0.0",
     "@testing-library/jest-dom": "^6.4.0",
