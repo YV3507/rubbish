@@ -4,7 +4,7 @@
 
 - Python 3.11+
 - Rust 1.77+
-- Node.js 20+
+- Node.js 20.19+
 - Docker & Docker Compose（可选）
 
 ## 快速开始
