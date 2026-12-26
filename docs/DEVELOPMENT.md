@@ -4,7 +4,7 @@
 
 - Python 3.11+
 - Rust 1.77+
-- Node.js 20+
+- Node.js 20.19+
 - Docker & Docker Compose (optional)
 
 ## Quick Start

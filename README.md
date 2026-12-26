@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Rust](https://img.shields.io/badge/rust-stable-orange.svg)](https://www.rust-lang.org/)
-[![Node 20+](https://img.shields.io/badge/node-20%2B-brightgreen.svg)](https://nodejs.org/)
+[![Node 20.19+](https://img.shields.io/badge/node-20.19%2B-brightgreen.svg)](https://nodejs.org/)
 
 > **Agent-driven code intelligence engine** — Python orchestrator + Rust compute + React WebUI.
 
@@ -72,4 +72,3 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our
 ## License
 
 [MIT](LICENSE) © 2026 YV3507
-

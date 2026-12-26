@@ -1,4 +1,6 @@
-FROM node:20-alpine AS builder
+# Keep this in sync with the repository's .nvmrc (Node 20 LTS).
+ARG NODE_VERSION=20
+FROM node:${NODE_VERSION}-alpine AS builder
 
 WORKDIR /app
 COPY package.json package-lock.json* ./
