@@ -28,7 +28,7 @@ on the approach before you invest a lot of time.
 
 - Python 3.11+
 - Rust (stable toolchain)
-- Node.js 20.19+
+- Node.js 22.22.2+
 - Optional: Docker + Docker Compose
 
 ### Run the full stack locally (Windows)
