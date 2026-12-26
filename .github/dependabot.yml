@@ -1,6 +1,15 @@
 version: 2
 
+# Grouping policy
+# - Version updates: minor/patch are grouped per workspace (and per
+#   dependency type for npm). Major updates are grouped per workspace too,
+#   but never auto-merged by the Dependabot auto-merge workflow.
+# - Security updates: one group per workspace + ecosystem, so a security
+#   wave arrives as one reviewable PR instead of one PR per package.
 updates:
+  # ---------------------------------------------------------------------------
+  # Workspace: frontend (npm / JavaScript + TypeScript)
+  # ---------------------------------------------------------------------------
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
@@ -13,9 +22,8 @@ updates:
       - "dependencies"
       - "javascript"
     groups:
-      # Group low-risk version updates so they arrive as one reviewable PR.
-      # Major updates remain separate and require a manual migration.
       frontend-development-minor-patch:
+        applies-to: "version-updates"
         dependency-type: "development"
         update-types:
           - "minor"
@@ -23,9 +31,220 @@ updates:
         patterns:
           - "*"
       frontend-production-minor-patch:
+        applies-to: "version-updates"
         dependency-type: "production"
         update-types:
           - "minor"
           - "patch"
+        patterns:
+          - "*"
+      frontend-development-major:
+        applies-to: "version-updates"
+        dependency-type: "development"
+        update-types:
+          - "major"
+        patterns:
+          - "*"
+      frontend-production-major:
+        applies-to: "version-updates"
+        dependency-type: "production"
+        update-types:
+          - "major"
+        patterns:
+          - "*"
+      frontend-npm-security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
+
+  # ---------------------------------------------------------------------------
+  # Workspace: backend (Python)
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "pip"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+    groups:
+      backend-python-minor-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+      backend-python-major:
+        applies-to: "version-updates"
+        update-types:
+          - "major"
+        patterns:
+          - "*"
+      backend-python-security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
+
+  # ---------------------------------------------------------------------------
+  # Workspace: compute-node (Rust / Cargo)
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "cargo"
+    directory: "/compute-node"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+    groups:
+      compute-node-cargo-minor-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+      compute-node-cargo-major:
+        applies-to: "version-updates"
+        update-types:
+          - "major"
+        patterns:
+          - "*"
+      compute-node-cargo-security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
+
+  # ---------------------------------------------------------------------------
+  # Ecosystem: GitHub Actions (repository-level workflows)
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+    groups:
+      github-actions-minor-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+      github-actions-major:
+        applies-to: "version-updates"
+        update-types:
+          - "major"
+        patterns:
+          - "*"
+      github-actions-security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
+
+  # ---------------------------------------------------------------------------
+  # Workspace: backend (Docker)
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "docker"
+    directory: "/backend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+    groups:
+      backend-docker-minor-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+      backend-docker-major:
+        applies-to: "version-updates"
+        update-types:
+          - "major"
+        patterns:
+          - "*"
+      backend-docker-security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
+
+  # ---------------------------------------------------------------------------
+  # Workspace: compute-node (Docker)
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "docker"
+    directory: "/compute-node"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+    groups:
+      compute-node-docker-minor-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+      compute-node-docker-major:
+        applies-to: "version-updates"
+        update-types:
+          - "major"
+        patterns:
+          - "*"
+      compute-node-docker-security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
+
+  # ---------------------------------------------------------------------------
+  # Workspace: frontend (Docker)
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "docker"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+    groups:
+      frontend-docker-minor-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+        patterns:
+          - "*"
+      frontend-docker-major:
+        applies-to: "version-updates"
+        update-types:
+          - "major"
+        patterns:
+          - "*"
+      frontend-docker-security:
+        applies-to: "security-updates"
         patterns:
           - "*"

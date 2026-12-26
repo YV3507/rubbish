@@ -37,8 +37,19 @@ jobs:
           HEAD_SHA=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json headRefOid --jq .headRefOid)
           TITLE=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json title --jq .title)
 
-          if [ "$AUTHOR" != "dependabot[bot]" ] || [ "$STATE" != "OPEN" ] || [ "$BASE" != "main" ]; then
-            echo "PR #$PR_NUMBER is not an open Dependabot PR targeting main; skipping."
+          # GitHub CLI reports Dependabot as either dependabot[bot] or
+          # app/dependabot depending on the API surface, so accept both.
+          case "$AUTHOR" in
+            "dependabot[bot]"|"app/dependabot")
+              ;;
+            *)
+              echo "PR #$PR_NUMBER is authored by $AUTHOR, not Dependabot; skipping."
+              exit 0
+              ;;
+          esac
+
+          if [ "$STATE" != "OPEN" ] || [ "$BASE" != "main" ]; then
+            echo "PR #$PR_NUMBER is not an open PR targeting main; skipping."
             exit 0
           fi
 
